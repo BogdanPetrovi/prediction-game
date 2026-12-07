@@ -62,24 +62,13 @@ export default function Play() {
     setShowEvent(true)
   }, [])
 
-  const handleUserPredictionChange = useCallback(({ matchId, predictedTeam }: Prediction) => {
+  const handleUserPredictionChange = useCallback(({ matchId, predictedTeam }: Prediction, isSaved: boolean) => {
     setUserPredictions(prev => {
       const arrayWithoutMatchId = prev.filter(p => p.matchId !== matchId)
 
-      return arrayWithoutMatchId.concat([{ matchId, predictedTeam }])
+      return isSaved ? arrayWithoutMatchId : arrayWithoutMatchId.concat([{ matchId, predictedTeam }])
     })
   }, [])
-
-  const handleSubmit = () => {
-    mutate(
-      { predictions: userPredictions },
-      { 
-        onSettled: () => {
-          setUserPredictions([])
-        } 
-      }
-    );
-  }
 
   if(matches.isPending) return <Loading />
 
@@ -92,6 +81,20 @@ export default function Play() {
 
   if(!predictions.data || !matchesPoints.data)
     return
+
+  const openMatchIds = matches.data.filter(m => !m.live).map(m => m.id)
+  const openPredictions = userPredictions.filter(p => openMatchIds.includes(p.matchId))
+
+  const handleSubmit = () => {
+    mutate(
+      { predictions: openPredictions },
+      {
+        onSuccess: () => {
+          setUserPredictions([])
+        }
+      }
+    );
+  }
 
   return (
     <>
@@ -114,7 +117,7 @@ export default function Play() {
         </div>
         <Submit
           handleSubmit={handleSubmit}
-          isDisabled={userPredictions.length === 0 || isMutatePending}
+          isDisabled={openPredictions.length === 0 || isMutatePending}
         />
       </div>
       <Footer />

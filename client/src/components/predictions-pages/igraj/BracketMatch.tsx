@@ -11,7 +11,7 @@ import { isOptimizedImage } from '@/utils/isOptimizedImage'
 
 interface BracketMatchProps {
   match: UpcomingMatch,
-  setPredictions: (prediction: Prediction) => void,
+  setPredictions: (prediction: Prediction, isSaved: boolean) => void,
   backendPrediction: Prediction | undefined,
   matchesPoints?: MatchesPoints
 }
@@ -81,10 +81,10 @@ const BracketMatch = ({ match, setPredictions, backendPrediction, matchesPoints 
   const [selectedTeam, setSelectedTeam] = useState<PredictedTeamEnum>(backendPrediction?.predictedTeam || '')
 
   const handleSelect = (predictedTeam: PredictedTeamEnum) => {
-    if(match.live) return
+    if(match.live || predictedTeam === selectedTeam) return
 
     setSelectedTeam(predictedTeam)
-    setPredictions({ matchId: match.id, predictedTeam })
+    setPredictions({ matchId: match.id, predictedTeam }, predictedTeam === backendPrediction?.predictedTeam)
   }
 
   return (
