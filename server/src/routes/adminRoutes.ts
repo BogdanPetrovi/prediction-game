@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { addMatch, addPrize, adminMatches, calculationSchedule, eventUpsert, manualCalculation, matchesWithoutResult, pendingNotifications, removeParentEvent, searchEvent, searchParentEvent, sendNotifications, setResult, updateCalculationSchedule, updateMatches } from "../controllers/adminController.js";
+import { addMatch, addPrize, adminMatches, calculationSchedule, eventUpsert, manualCalculation, matchesWithoutResult, pendingNotifications, prizeWinners, removeParentEvent, searchEvent, searchParentEvent, sendNotifications, setResult, updateCalculationSchedule, updateMatches } from "../controllers/adminController.js";
 import isLoggedIn from "../middlewares/isLoggedIn.js";
 import { isAdmin } from "../middlewares/isAdmin.js";
 import { getEvent } from "../controllers/eventController.js";
@@ -23,6 +23,8 @@ router.get("/calculation-schedule", isLoggedIn, isAdmin, calculationSchedule)
 router.post("/calculation-schedule", isLoggedIn, isAdmin, updateCalculationSchedule)
 
 router.post("/add-prize", isLoggedIn, isAdmin, addPrize)
+
+router.get("/prize-winners", isLoggedIn, isAdmin, prizeWinners)
 
 router.post("/add-match", isLoggedIn, isAdmin, addMatch)
 

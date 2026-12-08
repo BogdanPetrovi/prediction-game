@@ -153,6 +153,39 @@ export const addPrize = async (req: Request, res: Response) => {
   return res.sendStatus(200)
 }
 
+export const prizeWinners = async (req: Request, res: Response) => {
+  const activeParentEventId = await redisClient.get("active_parent_event")
+  if(activeParentEventId === null)
+    return res.status(200).json([])
+
+  const prizesResult = await database.query('SELECT 1 FROM prizes WHERE event_id = $1 LIMIT 1;', [activeParentEventId])
+  if(prizesResult.rows.length < 1)
+    return res.status(200).json([])
+
+  const result = await database.query(`
+      WITH ranked AS (
+        SELECT users.username, users.discord_id, leaderboards.points,
+               ROW_NUMBER() OVER(ORDER BY points DESC, discord_id DESC, users.id ASC) AS place
+        FROM leaderboards
+        JOIN users ON users.id = leaderboards.user_id
+        WHERE leaderboards.event_id = $1
+      )
+      SELECT ranked.place::int AS place, ranked.username, ranked.discord_id::text AS discord_id, ranked.points, prizes.skin_name
+      FROM ranked
+      LEFT JOIN prizes ON prizes.event_id = $1 AND prizes.place = ranked.place
+      WHERE ranked.place <= 3
+      ORDER BY ranked.place;
+  `, [activeParentEventId])
+
+  return res.status(200).json(result.rows.map(row => ({
+    place: row.place,
+    username: row.username,
+    discordId: row.discord_id,
+    points: row.points,
+    skinName: row.skin_name
+  })))
+}
+
 export const addMatch = async (req: Request, res: Response) => {
   if(!req.body || !req.body.match)
     throw new AppError("You need to provide match", 400)
