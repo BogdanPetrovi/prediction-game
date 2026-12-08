@@ -1,6 +1,7 @@
 "use client"
 
 import PrizesInput from "@/components/admin/PrizesInput"
+import PrizeWinners from "@/components/admin/PrizeWinners"
 import Loading from "@/components/shared/Loading"
 import useAddPrize from "@/utils/mutations/useAddPrize"
 import { useState } from "react"
@@ -44,6 +45,7 @@ export default function Nagrade() {
           Potvrdi
         </button>
       </div>
+      <PrizeWinners />
     </div>
   )
 }

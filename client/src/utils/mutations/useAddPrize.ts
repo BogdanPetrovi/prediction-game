@@ -1,6 +1,6 @@
 import { useToast } from "@/context/ToastContext"
 import backend from "@/services/api/backend"
-import { useMutation } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { AxiosError } from "axios"
 
 interface AddPrizeProps {
@@ -12,6 +12,7 @@ interface AddPrizeProps {
 
 const useAddPrize = () => {
   const { showToast } = useToast()
+  const queryClient = useQueryClient()
   return useMutation({
     mutationFn: ({ eventId, place, skinName, skinImage }: AddPrizeProps) => backend.post('/admin/add-prize', 
       {
@@ -25,6 +26,7 @@ const useAddPrize = () => {
     )
     ,
     onSuccess: async () => {
+      queryClient.invalidateQueries({ queryKey: ['prize-winners'] })
       showToast('Uspešno ste ubacili skin!')
     },
     onError: (err) => {
