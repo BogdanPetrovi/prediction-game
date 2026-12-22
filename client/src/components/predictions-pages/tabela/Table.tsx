@@ -21,19 +21,19 @@ export default function Table({ data, page }: TableProps) {
   return (
     <table className="w-full text-left border-collapse">
       <thead>
-        <tr className="bg-secondary text-slate-300 text-xs uppercase tracking-wider border-b border-slate-700 sg:bg-sg-red sg:text-white sg:border-sg-red">
+        <tr className="bg-secondary text-slate-300 text-xs uppercase tracking-wider border-b border-slate-700">
           <th className="py-4 px-4 w-16 text-center font-bold">#</th>
           <th className="py-4 px-4 font-bold">Korisnik</th>
           <th className="py-4 px-4 text-right font-bold">Poeni</th>
         </tr>
       </thead>
-      <tbody className="divide-y divide-slate-800 slide-down sg:divide-sg-sand">
+      <tbody className="divide-y divide-slate-800 slide-down">
         {
           data.leaderboard.length === 0 ? (
             <tr>
               <td
                 colSpan={100}
-                className="text-center text-slate-200 py-58 sg:text-stone-600"
+                className="text-center text-slate-200 py-58"
               >
                 Tabela će biti prikazana nakon završetka prvih mečeva!
               </td>
@@ -48,27 +48,27 @@ export default function Table({ data, page }: TableProps) {
               key={user.username} 
               className={`transition-colors ${
                 isCurrentUser
-                  ? "bg-indigo-900/35 border-l-4 border-l-orange-500 sg:bg-sg-red/8 sg:border-l-sg-red"
-                  : "hover:bg-secondary hover:brightness-120 sg:hover:bg-sg-red/5 sg:hover:brightness-100"
+                  ? "bg-indigo-900/35 border-l-4 border-l-orange-500"
+                  : "hover:bg-secondary hover:brightness-120"
               }`}
             >
-              <td className={`py-3 px-4 text-center font-bold ${isCurrentUser ? "text-orange-500 sg:text-sg-crimson" : "text-slate-400 sg:text-stone-500"}`}>
+              <td className={`py-3 px-4 text-center font-bold ${isCurrentUser ? "text-orange-500" : "text-slate-400"}`}>
                 {currentPlace}
               </td>
-              <td className={`py-3 px-4 font-semibold ${isCurrentUser ? "text-orange-500 sg:text-sg-crimson" : "text-slate-200 sg:text-sg-ink"}`}>
+              <td className={`py-3 px-4 font-semibold ${isCurrentUser ? "text-orange-500" : "text-slate-200"}`}>
                 <Link
                   href={isCurrentUser ? '/profil' : `/profil/${encodeURIComponent(user.username)}`}
                   prefetch={false}
-                  className={`${isCurrentUser ? "hover:text-orange-400 sg:hover:text-sg-wine" : "hover:text-white sg:hover:text-sg-crimson"} rounded-sm underline-offset-4 decoration-2 hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-secondary duration-200 sg:focus-visible:ring-sg-red sg:focus-visible:ring-offset-white`}
+                  className={`${isCurrentUser ? "hover:text-orange-400" : "hover:text-white"} rounded-sm underline-offset-4 decoration-2 hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-secondary duration-200`}
                 >
                   {user.username}
                 </Link>
               </td>
               <td className="py-3 px-4 text-right">
-                <span className={`font-bold ${isCurrentUser ? "text-orange-500 sg:text-sg-crimson" : "text-slate-300 sg:text-stone-700"}`}>
+                <span className={`font-bold ${isCurrentUser ? "text-orange-500" : "text-slate-300"}`}>
                   {user.points}
                 </span>
-                <span className="text-xs text-slate-500 ml-1.5 font-medium sg:text-stone-500">pts</span>
+                <span className="text-xs text-slate-500 ml-1.5 font-medium">pts</span>
               </td>
             </tr>
           );

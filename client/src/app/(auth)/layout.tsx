@@ -4,7 +4,7 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <main data-theme="default">
+    <main>
       {children}
     </main>
   );

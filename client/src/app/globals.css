@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "../themes/singapore/singapore.css";
 
 @layer base {
   :root {
@@ -99,7 +98,7 @@
 
 @keyframes name-highlight {
   0%, 35% {
-    color: var(--name-glow, var(--color-orange-500));
+    color: var(--color-orange-500);
     text-shadow: 0 0 16px currentColor;
   }
 }

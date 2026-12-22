@@ -30,7 +30,7 @@ const Points = ({ data, points }: { data: FinishedMatch, points: number | null }
     const label = `Čeka obračun poena, odigran ${formatDateTimeWithLetter(data.playedAt)}`
 
     return (
-      <span title={label} className="justify-self-end text-slate-400 sg:text-stone-500">
+      <span title={label} className="justify-self-end text-slate-400">
         <PendingIcon />
         <span className="sr-only">{label}</span>
       </span>
@@ -38,12 +38,12 @@ const Points = ({ data, points }: { data: FinishedMatch, points: number | null }
   }
 
   if(data.isCorrect)
-    return <span className="text-green-400 font-semibold text-xs md:text-sm text-right tabular-nums sg:text-green-700">{points}pts</span>
+    return <span className="text-green-400 font-semibold text-xs md:text-sm text-right tabular-nums">{points}pts</span>
 
   return (
     <span
       title={`Da ste pogodili osvojili biste ${points} poena`}
-      className="text-slate-400 font-semibold text-xs md:text-sm text-right tabular-nums sg:text-stone-500"
+      className="text-slate-400 font-semibold text-xs md:text-sm text-right tabular-nums"
     >
       0pts
     </span>
@@ -57,8 +57,8 @@ export default function ProfileHistoryMatch({ data }: { data: FinishedMatch }) {
   const formatedResult = data.predictedWinner === 'team1' ? data.result : `${second}:${first}`
 
   return (
-    <li className="min-h-13 px-3 grid grid-cols-[1rem_minmax(0,1fr)_auto_minmax(0,1fr)_3.25rem] items-center gap-2 md:gap-3 hover:bg-white/5 duration-200 sg:hover:bg-sg-red/5">
-      <span className={data.isCorrect ? 'text-green-400 sg:text-green-700' : 'text-red-400 sg:text-red-600'}>
+    <li className="min-h-13 px-3 grid grid-cols-[1rem_minmax(0,1fr)_auto_minmax(0,1fr)_3.25rem] items-center gap-2 md:gap-3 hover:bg-white/5 duration-200">
+      <span className={data.isCorrect ? 'text-green-400' : 'text-red-400'}>
         <svg className="size-4" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24" aria-hidden="true">
           {
             data.isCorrect
@@ -69,7 +69,7 @@ export default function ProfileHistoryMatch({ data }: { data: FinishedMatch }) {
         <span className="sr-only">{data.isCorrect ? 'Pogođeno' : 'Promašeno'}</span>
       </span>
       <Team team={chosenTeam} isLoser={!data.isCorrect} />
-      <span className="px-1 font-bold text-white text-sm md:tracking-[2px] tabular-nums sg:text-sg-ink">{formatedResult}</span>
+      <span className="px-1 font-bold text-white text-sm md:tracking-[2px] tabular-nums">{formatedResult}</span>
       <Team team={otherTeam} isLoser={data.isCorrect} />
       <Points data={data} points={chosenTeam.points} />
     </li>

@@ -26,14 +26,14 @@ export default function ProfileEventMatches({ event, username }: { event: Predic
     const rows = Math.min(event.score.correct + event.score.incorrect, PREVIEW_COUNT) || 1
 
     return (
-      <div role="status" className="mt-2 rounded-xl border border-zinc-700 bg-secondary divide-y divide-zinc-700 overflow-hidden sg:bg-white sg:border-sg-sand sg:divide-sg-sand">
+      <div role="status" className="mt-2 rounded-xl border border-zinc-700 bg-secondary divide-y divide-zinc-700 overflow-hidden">
         <span className="sr-only">Učitavanje mečeva</span>
         {
           Array.from({ length: rows }, (_, i) => (
             <div key={i} className="h-13 px-3 flex items-center gap-3 motion-safe:animate-pulse">
-              <div className="size-4 rounded-full bg-white/10 sg:bg-sg-sand" />
-              <div className="h-4 flex-1 rounded bg-white/10 sg:bg-sg-sand" />
-              <div className="h-4 w-10 rounded bg-white/10 sg:bg-sg-sand" />
+              <div className="size-4 rounded-full bg-white/10" />
+              <div className="h-4 flex-1 rounded bg-white/10" />
+              <div className="h-4 w-10 rounded bg-white/10" />
             </div>
           ))
         }
@@ -54,7 +54,7 @@ export default function ProfileEventMatches({ event, username }: { event: Predic
       {isLong && <OutcomeFilter matches={matches} value={outcome} onChange={setOutcome} />}
       {
         filtered.length === 0 ?
-          <p className="mt-2 px-3 py-4 rounded-xl border border-zinc-700 bg-secondary text-center text-slate-300 sg:bg-white sg:border-sg-sand sg:text-stone-600">
+          <p className="mt-2 px-3 py-4 rounded-xl border border-zinc-700 bg-secondary text-center text-slate-300">
             {emptyMessage[outcome]}
           </p>
         : isGroupedByDay ?
